@@ -4,7 +4,7 @@
 Spec: {"title": "M月D日 每日简报", "hero": str,
        "keywords": [{"text": str, "importance": 1-10}]}
 Background palette is picked at random (seeded by title, so one issue
-keeps one palette) from Clara's 10 film-still color cards.
+keeps one palette) from 10 film-still color cards.
 Usage: brief_card.py spec.json out.png
 """
 import hashlib
@@ -18,7 +18,7 @@ REG = "fonts/LXGWWenKai-Regular.ttf"
 BOLD = "fonts/LXGWWenKai-Medium.ttf"
 W, H = 1200, 1500
 
-# Clara's 10 color cards: [light, warm/accent, cool/accent, dark]
+# 10 color cards: [light, warm/accent, cool/accent, dark]
 PALETTES = [
     ("F4E6D2", "E59654", "1F6E6A", "0A1114"),  # Tokyo Midnight
     ("FCE3C4", "E08266", "6A587B", "181722"),  # California Haze
@@ -75,7 +75,7 @@ def background(palette):
 
 
 def liquid_glass(img, box, radius=40, tint_rgb=(8, 16, 38)):
-    """Dark Liquid Glass (Clara's reference): deep translucent tint over a
+    """Dark Liquid Glass: deep translucent tint over a
     blurred, saturated backdrop; hairline light border; diagonal sheen;
     inner-glow bevel."""
     from PIL import ImageEnhance
@@ -144,7 +144,7 @@ def main():
     size = 168
     while d.textlength(date, font=font(size, True)) > W - 144 and size > 60:
         size -= 8
-    # soft, blurred title shadows (Clara 2026-12-24: 阴影虚一点)
+    # soft, blurred title shadows
     shadow = Image.new("RGBA", img.size, (0, 0, 0, 0))
     sd = ImageDraw.Draw(shadow)
     sd.text((72, y + 6), date, font=font(size, True), fill=(0, 0, 0, 110))
