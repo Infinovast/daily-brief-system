@@ -1,4 +1,4 @@
-![Daily Brief System brand](docs/assets/brand.png)
+![Daily Brief System brand](docs/assets/brand.svg)
 
 # Daily Brief System（每日简报系统）
 
@@ -10,11 +10,11 @@
 
 | 1. 每日简报首图 | 2. 每日简报详情图 |
 | :---: | :---: |
-| <img src="docs/assets/01-daily-cover.jpg" width="400"> | <img src="docs/assets/02-daily-detail.jpg" width="400"> |
+| <img src="docs/assets/01-daily-cover.svg" width="400"> | <img src="docs/assets/02-daily-detail.svg" width="400"> |
 | **3. 每周简报首图** | **4. 每周简报详情图** |
-| <img src="docs/assets/03-weekly-cover.jpg" width="400"> | <img src="docs/assets/04-weekly-detail.jpg" width="400"> |
+| <img src="docs/assets/03-weekly-cover.svg" width="400"> | <img src="docs/assets/04-weekly-detail.svg" width="400"> |
 | **5. 每月简报首图** | **6. 每月简报详情图** |
-| <img src="docs/assets/05-monthly-cover.jpg" width="400"> | <img src="docs/assets/06-monthly-detail.jpg" width="400"> |
+| <img src="docs/assets/05-monthly-cover.svg" width="400"> | <img src="docs/assets/06-monthly-detail.svg" width="400"> |
 
 ## 功能
 
