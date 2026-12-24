@@ -27,22 +27,22 @@ def render(spec, out):
     img.paste(Image.alpha_composite(img.convert("RGBA"), shadow.filter(ImageFilter.GaussianBlur(10))).convert("RGB"), (0,0))
     d = ImageDraw.Draw(img, "RGBA")
     d.text((72,36), date, font=font(118,True), fill=(255,255,255,255))
-    y = 204
+    y = 186
     cred = {3:((46,160,113,90),(134,239,172,200),(220,252,231,255)),
             2:((80,110,240,80),(165,180,252,190),(219,234,254,255)),
             1:((217,160,40,72),(252,211,106,180),(254,243,199,255))}
     for sec in [x for x in spec["sections"] if "总览" not in x["name"]]:
         items = sorted(sec["items"], key=lambda it: -it.get("importance",0))
-        ph = 40 + sum(200 if it.get("sharp") else 62 for it in items) + 24
+        ph = 34 + sum(242 if it.get("sharp") else 62 for it in items) + 18
         d = liquid_glass(img, (64,y,W-64,y+ph), tint_rgb=rgb(palette[3]))
         en = {"技术动态":"TECH","财经要点":"FINANCE","时政观察":"POLITICS","社区讨论":"COMMUNITY"}.get(sec["name"],"")
         if en:
             wm = Image.new("RGBA", img.size, (0,0,0,0)); wd = ImageDraw.Draw(wm)
             wf = hei(132,True); ww = wd.textlength(en, font=wf)
-            wd.text((W-96-ww, y+ph-168), en, font=wf, fill=(255,255,255,17))
+            wd.text((W-96-ww, y+ph-168), en, font=wf, fill=(255,255,255,40), stroke_width=2, stroke_fill=(255,255,255,72))
             img.paste(Image.alpha_composite(img.convert("RGBA"), wm).convert("RGB"), (0,0))
             d = ImageDraw.Draw(img, "RGBA")
-        iy = y + 40
+        iy = y + 34
         for it in items:
             t, detail, sharp = it["title"], it.get("detail",""), it.get("sharp","")
             if not sharp:
@@ -78,14 +78,14 @@ def render(spec, out):
             for i,seg in enumerate(detail.split("**")):
                 hl = i % 2 == 1; f = font(dsize); w = int(d.textlength(seg,font=f))
                 if hl and seg:
-                    rng = random.Random(hash(seg) & 0xffff); y0,y1 = iy+108, iy+134
+                    rng = random.Random(hash(seg) & 0xffff); y0,y1 = iy+110, iy+136
                     pts = [(x-3+rng.uniform(-4,6),y0+rng.uniform(2,7)),(x+w+3+rng.uniform(-6,4),y0+rng.uniform(0,5)),
                            (x+w+3+rng.uniform(-4,6),y1-rng.uniform(0,5)),(x-3+rng.uniform(-6,4),y1-rng.uniform(2,7))]
                     layer = Image.new("RGBA",(W*2,120),(0,0,0,0))
-                    ImageDraw.Draw(layer).polygon([(px*2,(py-(iy+84))*2) for px,py in pts], fill=(250,204,21,90))
+                    ImageDraw.Draw(layer).polygon([(px*2,(py-(iy+86))*2) for px,py in pts], fill=(250,204,21,90))
                     layer = layer.resize((W,60), Image.LANCZOS)
-                    img.paste(layer,(0,iy+84),layer); d = ImageDraw.Draw(img,"RGBA")
-                d.text((x,iy+82), seg, font=f, fill=(255,255,255,255))
+                    img.paste(layer,(0,iy+86),layer); d = ImageDraw.Draw(img,"RGBA")
+                d.text((x,iy+84), seg, font=f, fill=(255,255,255,255))
                 x += w
             inner = sharp.strip("「」").rstrip("。")
             tw = int(d.textlength("「"+inner+"」",font=font(42,True))) + 30
@@ -95,11 +95,11 @@ def render(spec, out):
             ox = (W - total)//2 - 16
             close_x = ox - 12 + 12 + int(ld.textlength("「"+inner,font=font(42,True)))
             layer = layer.transform(layer.size, Image.AFFINE, (1,0.22,0,0,1,0), resample=Image.BICUBIC)
-            img.paste(layer,(ox-4,iy+138),layer); d = ImageDraw.Draw(img,"RGBA")
-            d.text((ox,iy+142), "「", font=font(42,True), fill=(252,211,106,255))
-            d.text((close_x+2,iy+142), "」", font=font(42,True), fill=(252,211,106,255))
-            iy += 200
-        y += ph + 38
+            img.paste(layer,(ox-4,iy+164),layer); d = ImageDraw.Draw(img,"RGBA")
+            d.text((ox,iy+168), "「", font=font(42,True), fill=(252,211,106,255))
+            d.text((close_x+2,iy+169), "」", font=font(42,True), fill=(252,211,106,255))
+            iy += 242
+        y += ph + 36
     img = img.crop((0,0,W,y+14))
     if out.lower().endswith((".jpg",".jpeg")):
         img.resize((1080,int(img.height*1080/img.width)), Image.LANCZOS).convert("RGB").save(out, quality=88, optimize=True, progressive=True)
