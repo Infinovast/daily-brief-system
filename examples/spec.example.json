@@ -1,0 +1,14 @@
+{"title":"12月24日 每日简报","hero":"圣诞停火生效，芯片股强势反弹",
+"keywords":[
+{"text":"圣诞停火","importance":9},{"text":"纳指涨1.14%","importance":8},{"text":"Anthropic涨10.9%","importance":8},
+{"text":"英伟达反弹","importance":7},{"text":"Claude 5.6","importance":7},{"text":"GPT-Ada","importance":7},
+{"text":"GPT-6.2 Cyber","importance":6},{"text":"芯片法案否决悬念","importance":7},{"text":"PCE通胀3.8%","importance":6},
+{"text":"SpaceX采购芯片","importance":6},{"text":"红十字会办公室遇袭","importance":6},{"text":"爱国者导弹","importance":5},
+{"text":"内存长约7年","importance":5},{"text":"道指重返5万","importance":6}],
+"wordcloud":[
+{"text":"停火","weight":10},{"text":"芯片","weight":9},{"text":"Anthropic","weight":8},{"text":"英伟达","weight":8},
+{"text":"Claude","weight":7},{"text":"OpenAI","weight":7},{"text":"纳指","weight":7},{"text":"基辅","weight":6},
+{"text":"圣诞","weight":6},{"text":"出口管制","weight":6},{"text":"GPT-Ada","weight":5},{"text":"通胀","weight":5},
+{"text":"SpaceX","weight":5},{"text":"泽连斯基","weight":5},{"text":"特朗普","weight":5},{"text":"安全防护","weight":4},
+{"text":"内存","weight":4},{"text":"道指","weight":4},{"text":"红十字会","weight":4},{"text":"爱国者","weight":3},
+{"text":"Kimi","weight":3},{"text":"费半","weight":3},{"text":"PCE","weight":3},{"text":"平安夜","weight":3}]}
