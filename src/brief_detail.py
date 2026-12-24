@@ -31,57 +31,80 @@ def render(spec, out):
     cred = {3:((46,160,113,90),(134,239,172,200),(220,252,231,255)),
             2:((80,110,240,80),(165,180,252,190),(219,234,254,255)),
             1:((217,160,40,72),(252,211,106,180),(254,243,199,255))}
-    for sec in spec["sections"]:
+    for sec in [x for x in spec["sections"] if "总览" not in x["name"]]:
         items = sorted(sec["items"], key=lambda it: -it.get("importance",0))
-        ph = 86 + sum(150 if it.get("sharp") else 62 for it in items) + 20
+        ph = 40 + sum(200 if it.get("sharp") else 62 for it in items) + 24
         d = liquid_glass(img, (64,y,W-64,y+ph), tint_rgb=rgb(palette[3]))
-        d.text((112,y+26), sec["name"], font=hei(42,True), fill=(255,255,255,255))
-        iy = y + 92
+        en = {"技术动态":"TECH","财经要点":"FINANCE","时政观察":"POLITICS","社区讨论":"COMMUNITY"}.get(sec["name"],"")
+        if en:
+            wm = Image.new("RGBA", img.size, (0,0,0,0)); wd = ImageDraw.Draw(wm)
+            wf = hei(132,True); ww = wd.textlength(en, font=wf)
+            wd.text((W-96-ww, y+ph-168), en, font=wf, fill=(255,255,255,17))
+            img.paste(Image.alpha_composite(img.convert("RGBA"), wm).convert("RGB"), (0,0))
+            d = ImageDraw.Draw(img, "RGBA")
+        iy = y + 40
         for it in items:
             t, detail, sharp = it["title"], it.get("detail",""), it.get("sharp","")
             if not sharp:
-                d.text((112,iy), t, font=hei(38,True), fill=(254,240,200,255))
-                d.text((112+int(d.textlength(t,font=hei(38,True)))+24, iy+10), detail, font=font(36), fill=(226,232,240,255))
+                d.text((112,iy), t, font=hei(46,True), fill=(254,240,200,255))
+                d.text((112+int(d.textlength(t,font=hei(46,True)))+24, iy+10), detail, font=font(42), fill=(226,232,240,255))
                 iy += 62; continue
             imp = it.get("importance",5)
             lamp = (220,60,70) if imp>=8 else (217,160,40) if imp>=6 else (80,110,240)
             dot = Image.new("RGBA",(72,72),(0,0,0,0))
             ImageDraw.Draw(dot).ellipse([0,0,71,71], fill=lamp+(255,))
             dot = dot.resize((18,18), Image.LANCZOS)
-            img.paste(dot,(84,iy+22),dot); d = ImageDraw.Draw(img,"RGBA")
-            d.text((112,iy), t, font=hei(38,True), fill=(254,240,200,255))
-            sx = 112 + int(d.textlength(t,font=hei(38,True))) + 18
-            for s in it.get("sources",[]):
-                sw = int(d.textlength(s["name"],font=hei(26,True))) + 28
+            img.paste(dot,(84,iy+26),dot); d = ImageDraw.Draw(img,"RGBA")
+            ABBR = {"Anthropic":"A\\","OpenAI":"OAI","半岛电视台":"半岛","Reuters":"路透","Dow Jones":"道琼斯","读卖新闻":"读卖","朝日新闻":"朝日","月之暗面":"Kimi","Hacker News":"HN","Blumefield":"Blume","新华社":"新华","法新社":"法新","香港01":"港01"}
+            srcs = [dict(x) for x in it.get("sources",[])]
+            def capw(ss): return sum(int(d.textlength(x["name"],font=hei(30,True)))+38 for x in ss)
+            # abbreviate sources (longest first) before ever shrinking the title
+            for x in sorted(srcs, key=lambda z: -len(z["name"])):
+                if d.textlength(t, font=hei(46,True)) + capw(srcs) <= W-224: break
+                if x["name"] in ABBR: x["name"] = ABBR[x["name"]]
+            tsize = 46
+            while tsize > 34 and d.textlength(t, font=hei(tsize,True)) + capw(srcs) > W-224:
+                tsize -= 1
+            d.text((112,iy), t, font=hei(tsize,True), fill=(254,240,200,255))
+            sx = 112 + int(d.textlength(t,font=hei(tsize,True))) + 18
+            for s in srcs:
+                sw = int(d.textlength(s["name"],font=hei(30,True))) + 28
                 fill,edge,ink = cred[s.get("level",2)]
-                glass_pill(d,[sx,iy+12,sx+sw,iy+50],fill,edge)
-                d.text((sx+sw/2,iy+31), s["name"], font=hei(26,True), fill=ink, anchor="mm")
+                glass_pill(d,[sx,iy+13,sx+sw,iy+57],fill,edge)
+                d.text((sx+sw/2,iy+35), s["name"], font=hei(30,True), fill=ink, anchor="mm")
                 sx += sw + 10
             x = 112
+            dsize = 42
             for i,seg in enumerate(detail.split("**")):
-                hl = i % 2 == 1; f = font(34); w = int(d.textlength(seg,font=f))
+                hl = i % 2 == 1; f = font(dsize); w = int(d.textlength(seg,font=f))
                 if hl and seg:
-                    rng = random.Random(hash(seg) & 0xffff); y0,y1 = iy+80, iy+102
+                    rng = random.Random(hash(seg) & 0xffff); y0,y1 = iy+108, iy+134
                     pts = [(x-3+rng.uniform(-4,6),y0+rng.uniform(2,7)),(x+w+3+rng.uniform(-6,4),y0+rng.uniform(0,5)),
                            (x+w+3+rng.uniform(-4,6),y1-rng.uniform(0,5)),(x-3+rng.uniform(-6,4),y1-rng.uniform(2,7))]
                     layer = Image.new("RGBA",(W*2,120),(0,0,0,0))
-                    ImageDraw.Draw(layer).polygon([(px*2,(py-(iy+60))*2) for px,py in pts], fill=(250,204,21,48))
+                    ImageDraw.Draw(layer).polygon([(px*2,(py-(iy+84))*2) for px,py in pts], fill=(250,204,21,90))
                     layer = layer.resize((W,60), Image.LANCZOS)
-                    img.paste(layer,(0,iy+60),layer); d = ImageDraw.Draw(img,"RGBA")
-                d.text((x,iy+58), seg, font=f, fill=(255,255,255,255) if hl else (226,232,240,255))
+                    img.paste(layer,(0,iy+84),layer); d = ImageDraw.Draw(img,"RGBA")
+                d.text((x,iy+82), seg, font=f, fill=(255,255,255,255))
                 x += w
             inner = sharp.strip("「」").rstrip("。")
-            tw = int(d.textlength("「"+inner+"」",font=font(34,True))) + 30
+            tw = int(d.textlength("「"+inner+"」",font=font(42,True))) + 30
             layer = Image.new("RGBA",(tw,56),(0,0,0,0)); ld = ImageDraw.Draw(layer)
-            ld.text((12+int(ld.textlength("「",font=font(34,True))),4), inner, font=font(34,True), fill=(252,211,106,255))
-            close_x = 100 + 12 + int(ld.textlength("「"+inner,font=font(34,True)))
+            ld.text((12+int(ld.textlength("「",font=font(42,True))),4), inner, font=font(42,True), fill=(252,211,106,255))
+            total = int(d.textlength("「"+inner+"」",font=font(42,True)))
+            ox = (W - total)//2 - 16
+            close_x = ox - 12 + 12 + int(ld.textlength("「"+inner,font=font(42,True)))
             layer = layer.transform(layer.size, Image.AFFINE, (1,0.22,0,0,1,0), resample=Image.BICUBIC)
-            img.paste(layer,(108,iy+100),layer); d = ImageDraw.Draw(img,"RGBA")
-            d.text((112,iy+104), "「", font=font(34,True), fill=(252,211,106,255))
-            d.text((close_x+2,iy+104), "」", font=font(34,True), fill=(252,211,106,255))
-            iy += 150
-        y += ph + 26
-    img.crop((0,0,W,y+14)).save(out)
+            img.paste(layer,(ox-4,iy+138),layer); d = ImageDraw.Draw(img,"RGBA")
+            d.text((ox,iy+142), "「", font=font(42,True), fill=(252,211,106,255))
+            d.text((close_x+2,iy+142), "」", font=font(42,True), fill=(252,211,106,255))
+            iy += 200
+        y += ph + 38
+    img = img.crop((0,0,W,y+14))
+    if out.lower().endswith((".jpg",".jpeg")):
+        img.resize((1080,int(img.height*1080/img.width)), Image.LANCZOS).convert("RGB").save(out, quality=88, optimize=True, progressive=True)
+    else:
+        img.save(out)
     print(out)
 
 if __name__ == "__main__":
