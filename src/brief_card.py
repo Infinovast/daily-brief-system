@@ -4,7 +4,7 @@
 Spec: {"title": "M月D日 每日简报", "hero": str,
        "keywords": [{"text": str, "importance": 1-10}]}
 Background palette is picked at random (seeded by title, so one issue
-keeps one palette) from 10 film-still color cards.
+keeps one palette) from Clara's 10 film-still color cards.
 Usage: brief_card.py spec.json out.png
 """
 import hashlib
@@ -224,7 +224,7 @@ def main():
         cloud = spec.get("wordcloud") or []
         if cloud:
             d.line([inner_x, py + 6, inner_x + inner_w, py + 6], fill=(255, 255, 255, 70), width=2)
-            top, bottom = py + 36, panel_y + panel_h - 44
+            top, bottom = py + 14, panel_y + panel_h - 30
             # WordCloudLexicon style: hottest word at the center, spiral
             # dense packing outward; size by weight, color/alpha fade with
             # distance from center (continuous gradient into the background).
