@@ -1,0 +1,19 @@
+{"title":"12月24日 每日简报","sections":[
+{"name":"技术动态","items":[
+{"title":"Claude 5.6 与 GPT-Ada 同日发布","detail":"Opus 5.6 智能指数 **65 分**居首，GPT-Ada 仅限**受邀伙伴**。","sharp":"最好的 AI 开始要填申请表了","importance":8,"sources":[{"name":"Anthropic","level":3},{"name":"OpenAI","level":3}]},
+{"title":"Claude 5.6 与 GPT-6.2 Cyber 防护收紧","detail":"两款模型可**自主找漏洞**，**生物/网络/预训练**请求被拦截或降级。","sharp":"模型越强，锁越紧，拼的是权限","importance":7,"sources":[{"name":"Blumefield","level":2}]},
+{"title":"Kimi K3.2 Flash 发布","detail":"月之暗面 **1M 上下文**低价模型，适配**国产芯片**。","sharp":"国产模型卷价格，卷到芯片层了","importance":6,"sources":[{"name":"月之暗面","level":3},{"name":"HN","level":2}]}]},
+{"name":"财经要点","items":[
+{"title":"纳指涨 1.14%，Anthropic 飙逾一成","detail":"道指重返 **5 万点**，英伟达升 **4.36%** 收复大部跌幅。","sharp":"昨天闪崩今天暴涨，情绪比天气多变","importance":8,"sources":[{"name":"香港01","level":2},{"name":"Reuters","level":3}]},
+{"title":"中美贸易休战延长 6 个月至明年 7 月","detail":"贝森特确认**延长**，**AI 芯片出口管制法案**否决悬念仍在。","sharp":"休战续费成功，芯片那张账单还没结","importance":7,"sources":[{"name":"法新社","level":3},{"name":"WSJ","level":3}]}]},
+{"name":"时政观察","items":[
+{"title":"俄乌 48 小时圣诞停火生效","detail":"俄军**全线停火**，泽连斯基愿**延长至节后**。","sharp":"打了近五年，先安静过个圣诞","importance":9,"sources":[{"name":"新华社","level":3},{"name":"Reuters","level":3},{"name":"法新社","level":3}]},
+{"title":"霍尔木兹多艘油轮触雷起火","detail":"至少 **4 艘油轮**触雷起火，**胡塞无人机**被拦截。","sharp":"东欧停火，中东照常开打","importance":8,"sources":[{"name":"半岛电视台","level":2}]},
+{"title":"日本在硫磺岛建战机与无人机机库","detail":"防卫省强化**太平洋防卫**，2027 年防卫预算将破 **10 万亿日元**。","sharp":"安保三文件刚过，岛礁建设立刻跟上","importance":7,"sources":[{"name":"读卖新闻","level":3},{"name":"朝日新闻","level":3}]}]},
+{"name":"社区讨论","items":[
+{"title":"社区热议 GPT-Ada 邀请制","detail":"免费用户拿到 **Sonnet 5.6**，GPT-Ada 却只对受邀伙伴开放。","sharp":"免费的越来越强，最强的越来越远","importance":6,"sources":[{"name":"Mule AI","level":1},{"name":"V2EX","level":1}]},
+{"title":"V2EX 热议 Agent 任务成功率评测","detail":"开发者争论用**任务完成率**还是**工具调用准确率**给智能体打分。","sharp":"Agent 卷完模型，开始卷考卷了","importance":5,"sources":[{"name":"V2EX","level":1}]}]},
+{"name":"今日总览","items":[
+{"title":"技术","detail":"Claude 5.6 领跑，竞争转向准入与防护。"},
+{"title":"财经","detail":"芯片股反弹，贸易休战延长。"},
+{"title":"时政","detail":"圣诞停火生效，霍尔木兹油轮起火。"}]}]}

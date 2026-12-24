@@ -4,7 +4,7 @@
 Spec: {"title": "M月D日 每日简报", "hero": str,
        "keywords": [{"text": str, "importance": 1-10}]}
 Background palette is picked at random (seeded by title, so one issue
-keeps one palette) from Clara's 10 film-still color cards.
+keeps one palette) from 10 film-still color cards.
 Usage: brief_card.py spec.json out.png
 """
 import hashlib
