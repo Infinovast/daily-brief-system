@@ -7,7 +7,7 @@ Spec: {"title":"12月24日 每日简报","sections":[{"name":"技术动态","ite
 Credibility level: 3 first-party/top wire (green), 2 mainstream (blue), 1 community (yellow).
 Importance dot: red 8-10, yellow 6-7, blue 1-5. Items sorted by importance desc in-block.
 """
-import sys, os, json, hashlib, random
+import sys, os, json, hashlib, random, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import brief_card
 from brief_card import PALETTES, font, hei, rgb, background, liquid_glass, glass_pill
@@ -55,8 +55,14 @@ def render(spec, out):
             ImageDraw.Draw(dot).ellipse([0,0,71,71], fill=lamp+(255,))
             dot = dot.resize((18,18), Image.LANCZOS)
             img.paste(dot,(84,iy+26),dot); d = ImageDraw.Draw(img,"RGBA")
-            ABBR = {"Anthropic":"A\\","OpenAI":"OAI","半岛电视台":"半岛","Reuters":"路透","Dow Jones":"道琼斯","读卖新闻":"读卖","朝日新闻":"朝日","月之暗面":"Kimi","Hacker News":"HN","Blumefield":"Blume","新华社":"新华","法新社":"法新","香港01":"港01"}
+            ABBR = {"OpenAI":"OAI","半岛电视台":"半岛","Reuters":"路透","Dow Jones":"道琼斯","读卖新闻":"读卖","朝日新闻":"朝日","月之暗面":"Kimi","Hacker News":"HN","Blumefield":"Blume","新华社":"新华","法新社":"法新","香港01":"港01"}
             srcs = [dict(x) for x in it.get("sources",[])]
+            for x in srcs:
+                n = x["name"]
+                # remove only attribution-style mentions; keep modifiers that affect accuracy (e.g. Anthropic模型)
+                t = re.sub(r"^" + re.escape(n) + r"[：:]\s*", "", t)
+                t = re.sub(r"^" + re.escape(n) + r"(?=热议|比|称|报道)", "", t)
+                t = re.sub(r"据" + re.escape(n) + r"(报道|消息)?[，,]?\s*", "", t)
             def capw(ss): return sum(int(d.textlength(x["name"],font=hei(30,True)))+38 for x in ss)
             # abbreviate sources (longest first) before ever shrinking the title
             for x in sorted(srcs, key=lambda z: -len(z["name"])):
