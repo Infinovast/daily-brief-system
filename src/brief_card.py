@@ -4,7 +4,7 @@
 Spec: {"title": "M月D日 每日简报", "hero": str,
        "keywords": [{"text": str, "importance": 1-10}]}
 Background palette is picked at random (seeded by title, so one issue
-keeps one palette) from 10 film-still color cards.
+keeps one palette) from 19 curated palettes (10 film-still color cards + 9 UI/UX Pro Max conversions).
 Usage: brief_card.py spec.json out.png
 """
 import hashlib
@@ -14,11 +14,11 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-REG = "fonts/LXGWWenKai-Regular.ttf"
-BOLD = "fonts/LXGWWenKai-Medium.ttf"
+REG = "/home/hatch/workspace/goals/goal/hidden_files/fonts/LXGWWenKai-Regular.ttf"
+BOLD = "/home/hatch/workspace/goals/goal/hidden_files/fonts/LXGWWenKai-Medium.ttf"
 W, H = 1200, 1500
 
-# 10 color cards: [light, warm/accent, cool/accent, dark]
+# 19 palettes: [light, warm/accent, cool/accent, dark]
 PALETTES = [
     ("F4E6D2", "E59654", "1F6E6A", "0A1114"),  # Tokyo Midnight
     ("FCE3C4", "E08266", "6A587B", "181722"),  # California Haze
@@ -30,6 +30,15 @@ PALETTES = [
     ("FAF1E1", "D97B54", "5E6B47", "1C1612"),  # Roman Afternoon
     ("EAF3F5", "78B0BE", "244A73", "07111F"),  # Ocean Solitude
     ("F4F3EE", "BAB8B1", "545558", "0D0E10"),  # Silver Gelatin
+    ["FAFAF9", "A16207", "1C1917", "0C0A09"],  # #4 E-commerce Luxury
+    ["FEF2F2", "A16207", "DC2626", "450A0A"],  # #34 Restaurant/Food Service
+    ["F8FAFC", "A16207", "1E3A8A", "1E40AF"],  # #38 Hotel/Hospitality
+    ["FEF2F2", "A16207", "7C2D12", "450A0A"],  # #64 Brewery/Winery
+    ["DDDCE4", "CA8A04", "1E1B4B", "090816"],  # #77 Theater/Cinema
+    ["FFFBEB", "D97706", "78716C", "0F172A"],  # #93 Notes & Writing App
+    ["FAF5FF", "059669", "7C3AED", "0F172A"],  # #98 Meditation & Mindfulness
+    ["FFFBEB", "6366F1", "92400E", "0F172A"],  # #100 Diary & Journal App
+    ["DBEBE1", "D97706", "15803D", "062612"]  # #122 Card & Board Game
 ]
 
 
@@ -75,7 +84,7 @@ def background(palette):
 
 
 def liquid_glass(img, box, radius=40, tint_rgb=(8, 16, 38)):
-    """Dark Liquid Glass: deep translucent tint over a
+    """Dark Liquid Glass : deep translucent tint over a
     blurred, saturated backdrop; hairline light border; diagonal sheen;
     inner-glow bevel."""
     from PIL import ImageEnhance
@@ -144,7 +153,7 @@ def main():
     size = 168
     while d.textlength(date, font=font(size, True)) > W - 144 and size > 60:
         size -= 8
-    # soft, blurred title shadows
+    # soft, blurred title shadows (soft shadow)
     shadow = Image.new("RGBA", img.size, (0, 0, 0, 0))
     sd = ImageDraw.Draw(shadow)
     sd.text((72, y + 6), date, font=font(size, True), fill=(0, 0, 0, 110))
